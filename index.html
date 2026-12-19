@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GateTrack | Student Permission</title>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <style>
+      :root {
+        --ink: #193444;
+        --muted: #627785;
+        --line: #dce5e9;
+        --green: #08765c;
+        --bg: #f3f7f8;
+        --blue: #125872;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.5 system-ui,
+          Arial,
+          sans-serif;
+      }
+      header {
+        background: #123e4e;
+        color: white;
+        padding: 24px max(5vw, 20px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: -0.7px;
+      }
+      header p {
+        color: #c7dfe4;
+      }
+      main {
+        max-width: 1320px;
+        margin: 26px auto;
+        padding: 0 22px;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+        margin: 0 0 20px;
+        box-shadow: 0 3px 10px #203a4410;
+      }
+      h2 {
+        font-size: 19px;
+        margin-bottom: 12px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .stat {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        border-top: 3px solid #137b79;
+      }
+      .stat strong {
+        display: block;
+        font-size: 29px;
+        letter-spacing: -1px;
+        color: #123e4e;
+      }
+      .formrow {
+        display: flex;
+        gap: 10px;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+      .field {
+        flex: 1;
+        min-width: 150px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      input {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #b9cbd1;
+        border-radius: 7px;
+        font: inherit;
+        color: var(--ink);
+      }
+      button {
+        font: 600 14px system-ui;
+        border: 0;
+        border-radius: 7px;
+        background: var(--green);
+        color: white;
+        padding: 11px 15px;
+        cursor: pointer;
+      }
+      button:hover {
+        filter: brightness(0.91);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .outline {
+        background: #e6eff2;
+        color: #164b60;
+      }
+      .deny {
+        background: #f9e8e7;
+        color: #9b302c;
+      }
+      .allow {
+        background: #e0f3ea;
+        color: #08734c;
+      }
+      .headrow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+      .headrow h2 {
+        margin: 0;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 780px;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 11px 10px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      th {
+        background: #eef4f5;
+        color: #435e6a;
+        font-weight: 650;
+      }
+      td button {
+        padding: 7px 10px;
+        margin-right: 4px;
+        font-size: 12px;
+      }
+      .pill {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 8px;
+        border-radius: 20px;
+        background: #e5edf0;
+        color: #405a67;
+      }
+      .good {
+        color: #08734c;
+        background: #e0f3ea;
+      }
+      .bad {
+        color: #a2322d;
+        background: #fdeae7;
+      }
+      .warn {
+        color: #93600b;
+        background: #fff0ca;
+      }
+      #notice {
+        margin: 10px 0;
+        color: #a2322d;
+        white-space: pre-wrap;
+      }
+      .hidden {
+        display: none !important;
+      }
+      #loginPanel {
+        max-width: 520px;
+        margin: 50px auto;
+      }
+      #loginPanel .field {
+        margin: 14px 0;
+      }
+      #loginPanel button {
+        width: 100%;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        margin: 22px;
+      }
+      #connection {
+        font-size: 13px;
+        background: #ffffff13;
+        padding: 6px 11px;
+        border-radius: 22px;
+      }
+      .tools {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #search {
+        max-width: 260px;
+      }
+      #registrationMessage {
+        margin-top: 10px;
+      }
+      .empty {
+        color: var(--muted);
+        padding: 12px;
+        text-align: center;
+      }
+      @media (max-width: 600px) {
+        main {
+          padding: 0 12px;
+        }
+        .panel {
+          padding: 15px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        header {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img
+  src="./Header.jpeg"
+  alt="College Header"
+  style="width: 100%; height: auto; display: block;"
+/>
+    <header>
+
+      <!-- <div>
+        <h1>GateTrack · Student Permission</h1>
+        <p>RFID exit and return register</p>
+      </div> -->
+      <span id="connection">Not signed in</span>
+    </header>
+    <main>
+      <div id="notice" role="alert"></div>
+      <section id="loginPanel" class="panel">
+        <h2>Faculty login</h2>
+        <p class="muted">
+          Use your faculty account from Firebase Authentication.
+        </p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="email">Email</label
+            ><input id="email" type="email" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label
+            ><input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <button id="loginBtn" type="submit">Sign in</button>
+        </form>
+      </section>
+      <div id="dashboard" class="hidden">
+        <div class="headrow">
+          <p class="muted" id="who"></p>
+          <div class="tools">
+            <button id="export" class="hidden">Download Excel (.xlsx)</button
+            ><button class="outline" id="csv" disabled>
+              Download trips CSV</button
+            ><button class="outline" id="logout">Logout</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="muted">Registered students</span
+            ><strong id="nStudents">0</strong>
+          </div>
+          <div class="stat">
+            <span class="muted">Currently inside</span
+            ><strong id="nIn">0</strong>
+          </div>
+          <div class="stat">
+            <span class="muted">Currently outside</span
+            ><strong id="nOut">0</strong>
+          </div>
+          <div class="stat">
+            <span class="muted">Total exits</span><strong id="nExits">0</strong>
+          </div>
+          <div class="stat">
+            <span class="muted">Total returns</span
+            ><strong id="nReturns">0</strong>
+          </div>
+          <div class="stat">
+            <span class="muted">Denied attempts</span
+            ><strong id="nDenied">0</strong>
+          </div>
+        </div>
+        <section class="panel">
+          <h2>Register RFID card</h2>
+          <form id="registerForm" class="formrow">
+            <div class="field">
+              <label for="name">Student name</label
+              ><input
+                id="name"
+                placeholder="Student 1"
+                maxlength="100"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="roll">Roll number</label
+              ><input id="roll" placeholder="101" maxlength="50" required />
+            </div>
+            <div class="field">
+              <label for="uid">RFID UID</label
+              ><input
+                id="uid"
+                placeholder="Actual UID from Serial Monitor"
+                maxlength="32"
+                required
+              />
+            </div>
+            <button id="registrationBtn">Register student</button>
+          </form>
+          <p class="muted" id="registrationMessage">
+            Newly registered students start inside, with exit permission denied.
+          </p>
+        </section>
+        <section class="panel">
+          <div class="headrow">
+            <h2>Student permissions</h2>
+            <input id="search" placeholder="Search name, roll or UID" />
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Roll no.</th>
+                  <th>RFID UID</th>
+                  <th>Permission</th>
+                  <th>Location</th>
+                  <th>Exits</th>
+                  <th>Returns</th>
+                  <th>Last OUT (IST)</th>
+                  <th>Last IN (IST)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentRows"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="headrow">
+            <h2>Exit and return history</h2>
+            <p class="muted">Individual trips, newest first</p>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Roll no.</th>
+                  <th>RFID UID</th>
+                  <th>Trip #</th>
+                  <th>OUT time (IST)</th>
+                  <th>IN time (IST)</th>
+                  <th>Duration</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tripRows"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="headrow">
+            <h2>All card scans</h2>
+            <p class="muted">Includes denied and unknown cards</p>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time (IST)</th>
+                  <th>Student</th>
+                  <th>Roll no.</th>
+                  <th>RFID UID</th>
+                  <th>Action</th>
+                  <th>Permission</th>
+                  <th>Exits / Returns</th>
+                </tr>
+              </thead>
+              <tbody id="logRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>ESP32 · RFID RC522 · Firebase · India Standard Time</footer>
+    <script>
+      // EDIT ONLY THIS CONFIGURATION AND FACULTY_UID.
+      const firebaseConfig = {
+        apiKey: "AIzaSyBXrZ9tOzhGezDcSBIarrBCWs_II-YeEnk",
+        authDomain: "student-16c22.firebaseapp.com",
+        databaseURL: "https://student-16c22-default-rtdb.firebaseio.com",
+        projectId: "student-16c22",
+        storageBucket: "student-16c22.firebasestorage.app",
+        messagingSenderId: "120500920152",
+        appId: "1:120500920152:web:cedf96ba4e68f736e70f2d",
+        measurementId: "G-8P85KJTEEV",
+      };
+      const FACULTY_UID = "Mk7Aj5wnTpSpjjH8BQ3SgDhgc6Q2";
+
+      const $ = (id) => document.getElementById(id);
+      let auth,
+        db,
+        refs = [],
+        ready = new Set(),
+        online = false;
+      let students = {},
+        tracking = {},
+        trips = [],
+        logs = [];
+      const fmt = (value) =>
+        Number.isFinite(value) && value > 0
+          ? new Date(value).toLocaleString("en-IN", {
+              timeZone: "Asia/Kolkata",
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit",
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+              hour12: false,
+            })
+          : "";
+      const duration = (a, b) =>
+        Number.isFinite(a) && Number.isFinite(b) && b >= a
+          ? Math.round(((b - a) / 60000) * 100) / 100
+          : "";
+      function showError(e) {
+        $("notice").textContent =
+          typeof e === "string" ? e : e.message || String(e);
+      }
+      function clearError() {
+        $("notice").textContent = "";
+      }
+      function cell(row, value, style) {
+        const c = row.insertCell();
+        if (style) {
+          const s = document.createElement("span");
+          s.className = "pill " + style;
+          s.textContent = value;
+          c.append(s);
+        } else c.textContent = value ?? "";
+        return c;
+      }
+      function empty(t, n, txt) {
+        if (!t.children.length) {
+          const c = t.insertRow().insertCell();
+          c.colSpan = n;
+          c.className = "empty";
+          c.textContent = txt;
+        }
+      }
+      function sortedStudents() {
+        return Object.entries(students).sort((a, b) =>
+          String(a[1].roll).localeCompare(String(b[1].roll), undefined, {
+            numeric: true,
+          }),
+        );
+      }
+      function allReady() {
+        return (
+          ready.size === 4 && online && auth?.currentUser?.uid === FACULTY_UID
+        );
+      }
+      function updateButtons() {
+        $("export").classList.toggle("hidden", !window.XLSX);
+        $("export").disabled = !allReady();
+        $("csv").disabled = !allReady();
+        $("registrationBtn").disabled = !allReady();
+      }
+      function render() {
+        const list = sortedStudents();
+        const countOutside = list.filter(
+          ([id]) => tracking[id]?.outside === true,
+        ).length;
+        $("nStudents").textContent = list.length;
+        $("nIn").textContent = list.length - countOutside;
+        $("nOut").textContent = countOutside;
+        $("nExits").textContent = list.reduce(
+          (a, [id]) => a + (tracking[id]?.totalOut || 0),
+          0,
+        );
+        $("nReturns").textContent = list.reduce(
+          (a, [id]) => a + (tracking[id]?.totalIn || 0),
+          0,
+        );
+        $("nDenied").textContent = logs.filter(
+          (x) => x.action === "DENIED",
+        ).length;
+        const s = $("studentRows");
+        s.replaceChildren();
+        const q = $("search").value.toLowerCase();
+        for (const [uid, v] of list) {
+          if (![uid, v.name, v.roll].join(" ").toLowerCase().includes(q))
+            continue;
+          const t = tracking[uid] || {},
+            r = s.insertRow();
+          cell(r, v.name);
+          cell(r, v.roll);
+          cell(r, uid);
+          cell(
+            r,
+            v.permission ? "APPROVED" : "DENIED",
+            v.permission ? "good" : "bad",
+          );
+          cell(r, t.outside ? "OUT" : "IN", t.outside ? "warn" : "good");
+          cell(r, t.totalOut || 0);
+          cell(r, t.totalIn || 0);
+          cell(r, fmt(t.lastOut) || "—");
+          cell(r, fmt(t.lastIn) || "—");
+          const a = cell(r, "");
+          for (const [permission, label, css] of [
+            [true, "Approve", "allow"],
+            [false, "Deny", "deny"],
+          ]) {
+            const b = document.createElement("button");
+            b.textContent = label;
+            b.className = css;
+            b.disabled = v.permission === permission || !allReady();
+            b.onclick = async () => {
+              b.disabled = true;
+              try {
+                await db.ref("students/" + uid + "/permission").set(permission);
+                clearError();
+              } catch (e) {
+                showError(e);
+                render();
+              }
+            };
+            a.append(b);
+          }
+        }
+        empty(s, 10, "No matching students.");
+        const tr = $("tripRows");
+        tr.replaceChildren();
+        for (const t of trips) {
+          const r = tr.insertRow();
+          cell(r, t.name);
+          cell(r, t.roll);
+          cell(r, t.uid);
+          cell(r, t.number);
+          cell(r, fmt(t.outTime));
+          cell(r, fmt(t.inTime) || "—");
+          const d = duration(t.outTime, t.inTime);
+          cell(r, d === "" ? "Pending" : d + " min");
+          cell(
+            r,
+            t.state === "IN" ? "RETURNED" : "OUT",
+            t.state === "IN" ? "good" : "warn",
+          );
+        }
+        empty(tr, 8, "No exit records yet.");
+        const l = $("logRows");
+        l.replaceChildren();
+        for (const v of logs) {
+          const r = l.insertRow();
+          cell(r, fmt(v.timestamp));
+          cell(r, v.name);
+          cell(r, v.roll);
+          cell(r, v.uid);
+          cell(r, v.action, ["OUT", "IN"].includes(v.action) ? "good" : "bad");
+          cell(r, v.permission ? "APPROVED" : "DENIED");
+          cell(r, (v.totalOut || 0) + " / " + (v.totalIn || 0));
+        }
+        empty(l, 7, "No RFID scans yet.");
+        updateButtons();
+      }
+      function watch(path, fn) {
+        const ref = db.ref(path);
+        refs.push(ref);
+        ref.on(
+          "value",
+          (s) => {
+            try {
+              fn(s.val() || {});
+              ready.add(path);
+              render();
+            } catch (e) {
+              showError(e);
+            }
+          },
+          (e) => {
+            ready.delete(path);
+            showError(e);
+            render();
+          },
+        );
+      }
+      function reset() {
+        refs.forEach((r) => r.off());
+        refs = [];
+        ready.clear();
+        online = false;
+        students = {};
+        tracking = {};
+        trips = [];
+        logs = [];
+      }
+      function start() {
+        if (!window.firebase) {
+          showError("Firebase scripts unavailable. Check internet access.");
+          return;
+        }
+        if (
+          firebaseConfig.apiKey.startsWith("YOUR_") ||
+          FACULTY_UID === "FACULTY_UID"
+        ) {
+          showError(
+            "Open index.html in VS Code, replace Firebase configuration and FACULTY_UID, then reload.",
+          );
+          return;
+        }
+        firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        db = firebase.database();
+        auth.onAuthStateChanged(async (user) => {
+          reset();
+          if (user && user.uid !== FACULTY_UID) {
+            await auth.signOut();
+            showError(
+              "Please use the faculty account, not the ESP32 device account.",
+            );
+            return;
+          }
+          $("loginPanel").classList.toggle("hidden", !!user);
+          $("dashboard").classList.toggle("hidden", !user);
+          $("connection").textContent = user ? "Connecting…" : "Not signed in";
+          if (!user) {
+            render();
+            return;
+          }
+          $("who").textContent = "Signed in as " + user.email;
+          watch("students", (v) => (students = v));
+          watch("tracking", (v) => (tracking = v));
+          watch(
+            "trips",
+            (v) =>
+              (trips = Object.values(v).sort((a, b) => b.outTime - a.outTime)),
+          );
+          watch(
+            "logs",
+            (v) =>
+              (logs = Object.values(v).sort(
+                (a, b) => b.timestamp - a.timestamp,
+              )),
+          );
+          const c = db.ref(".info/connected");
+          refs.push(c);
+          c.on("value", (snap) => {
+            online = snap.val() === true;
+            $("connection").textContent = online
+              ? "Firebase connected"
+              : "Offline · records may be stale";
+            render();
+          });
+        });
+        $("loginForm").onsubmit = async (e) => {
+          e.preventDefault();
+          clearError();
+          $("loginBtn").disabled = true;
+          try {
+            await auth.signInWithEmailAndPassword(
+              $("email").value.trim(),
+              $("password").value,
+            );
+            $("password").value = "";
+          } catch (e) {
+            showError(e);
+          } finally {
+            $("loginBtn").disabled = false;
+          }
+        };
+        $("logout").onclick = () => auth.signOut().catch(showError);
+        $("registerForm").onsubmit = async (e) => {
+          e.preventDefault();
+          clearError();
+          if (!allReady()) {
+            showError("Wait until Firebase is connected and loaded.");
+            return;
+          }
+          const uid = $("uid")
+              .value.trim()
+              .replace(/[:\s-]/g, "")
+              .toUpperCase(),
+            name = $("name").value.trim(),
+            roll = $("roll").value.trim();
+          if (
+            !name ||
+            !roll ||
+            !/^([0-9A-F]{8}|[0-9A-F]{14}|[0-9A-F]{20})$/.test(uid)
+          ) {
+            showError(
+              "Enter name, roll number and the actual RFID UID (8, 14 or 20 hexadecimal characters).",
+            );
+            return;
+          }
+          $("registrationBtn").disabled = true;
+          try {
+            const result = await db
+              .ref("students/" + uid)
+              .transaction((old) =>
+                old === null ? { name, roll, permission: false } : undefined,
+              );
+            if (!result.committed)
+              throw Error("This UID is already registered.");
+            $("registrationMessage").textContent =
+              "Registered " +
+              name +
+              " (" +
+              uid +
+              "). Click Approve to allow exits.";
+            $("registerForm").reset();
+          } catch (e) {
+            showError(e);
+          } finally {
+            updateButtons();
+          }
+        };
+        $("search").oninput = render;
+        $("export").onclick = exportExcel;
+        $("csv").onclick = exportCSV;
+      }
+      function dataRows() {
+        return {
+          Students: [
+            [
+              "Student Name",
+              "Roll Number",
+              "RFID UID",
+              "Permission",
+              "Location",
+              "Total OUT",
+              "Total IN",
+              "Last OUT (IST)",
+              "Last IN (IST)",
+            ],
+            ...sortedStudents().map(([uid, s]) => {
+              const t = tracking[uid] || {};
+              return [
+                s.name,
+                String(s.roll),
+                uid,
+                s.permission ? "APPROVED" : "DENIED",
+                t.outside ? "OUT" : "IN",
+                t.totalOut || 0,
+                t.totalIn || 0,
+                fmt(t.lastOut),
+                fmt(t.lastIn),
+              ];
+            }),
+          ],
+          Trips: [
+            [
+              "Student Name",
+              "Roll Number",
+              "RFID UID",
+              "Trip Number",
+              "OUT Time (IST)",
+              "IN Time (IST)",
+              "Duration (minutes)",
+              "Status",
+              "Exit Permission",
+            ],
+            ...trips.map((t) => [
+              t.name,
+              String(t.roll),
+              t.uid,
+              t.number,
+              fmt(t.outTime),
+              fmt(t.inTime),
+              duration(t.outTime, t.inTime),
+              t.state === "IN" ? "RETURNED" : "OUT",
+              t.permissionAtExit ? "APPROVED" : "DENIED",
+            ]),
+          ],
+          "Scan History": [
+            [
+              "Timestamp (IST)",
+              "Student Name",
+              "Roll Number",
+              "RFID UID",
+              "Action",
+              "Permission at scan",
+              "Total OUT",
+              "Total IN",
+              "Trip ID",
+            ],
+            ...logs.map((l) => [
+              fmt(l.timestamp),
+              l.name,
+              String(l.roll || ""),
+              l.uid,
+              l.action,
+              l.permission ? "APPROVED" : "DENIED",
+              l.totalOut || 0,
+              l.totalIn || 0,
+              l.tripId || "",
+            ]),
+          ],
+        };
+      }
+      function exportExcel() {
+        if (!allReady()) return showError("Wait for online records to load.");
+        if (!window.XLSX)
+          return showError(
+            "Excel library unavailable. Use CSV or check your internet connection.",
+          );
+        const wb = XLSX.utils.book_new();
+        for (const [name, rows] of Object.entries(dataRows())) {
+          const ws = XLSX.utils.aoa_to_sheet(rows);
+          ws["!cols"] = rows[0].map((h, i) => ({
+            wch: Math.min(
+              40,
+              Math.max(
+                14,
+                h.length + 3,
+                ...rows.slice(1, 501).map((r) => String(r[i] ?? "").length + 2),
+              ),
+            ),
+          }));
+          ws["!autofilter"] = {
+            ref: XLSX.utils.encode_range({
+              s: { r: 0, c: 0 },
+              e: { r: rows.length - 1, c: rows[0].length - 1 },
+            }),
+          };
+          XLSX.utils.book_append_sheet(wb, ws, name);
+        }
+        XLSX.writeFile(wb, "Student_Permission_Records.xlsx");
+      }
+      function csvEscape(v) {
+        let s = String(v ?? "");
+        if (/^[\s]*[=+\-@]/.test(s)) s = "'" + s;
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      function exportCSV() {
+        if (!allReady()) return showError("Wait for online records to load.");
+        const text =
+          "\uFEFF" +
+          dataRows()
+            .Trips.map((r) => r.map(csvEscape).join(","))
+            .join("\r\n");
+        const url = URL.createObjectURL(
+          new Blob([text], { type: "text/csv;charset=utf-8" }),
+        );
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Student_Trips.csv";
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      start();
+    </script>
+  </body>
+</html>

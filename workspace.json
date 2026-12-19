@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T01:38:06.966Z",
+  "generatedAtEpochMs": 1797644286966,
+  "generator": {
+    "name": "Code Janitor",
+    "feature": "workspace-memory"
+  },
+  "handoffGuidance": [
+    "Read graphify-out/GRAPH_REPORT.md first for architecture and dependency questions.",
+    "Use workspace.json for machine-readable repo context before scanning broad parts of the repository.",
+    "Use graphify-out/WORKSPACE_MEMORY.md and workspacememory.md for human-readable handoff notes, recent changes, and Git-aware status."
+  ],
+  "workspace": {
+    "name": "Smart Student Permission",
+    "root": "d:\\Engineering Projects\\Smart Student Permission\\Smart Student Permission",
+    "activeFile": "README.md",
+    "refreshReason": "startup",
+    "outputFiles": {
+      "markdown": "graphify-out/WORKSPACE_MEMORY.md",
+      "markdownMirror": "workspacememory.md",
+      "structuredManifest": "workspace.json"
+    },
+    "suggestedStartingPoints": [
+      "README.md",
+      "index.html",
+      "StudentPermission/StudentPermission.ino"
+    ],
+    "stats": {
+      "totalFiles": 8,
+      "topLevelAreas": [
+        {
+          "name": "[root]",
+          "count": 6
+        },
+        {
+          "name": "StudentPermission",
+          "count": 2
+        }
+      ],
+      "primaryFileTypes": [
+        {
+          "name": ".json",
+          "count": 2
+        },
+        {
+          "name": ".md",
+          "count": 2
+        },
+        {
+          "name": ".h",
+          "count": 1
+        },
+        {
+          "name": ".html",
+          "count": 1
+        },
+        {
+          "name": ".ino",
+          "count": 1
+        },
+        {
+          "name": ".jpeg",
+          "count": 1
+        }
+      ],
+      "keyFiles": [
+        "README.md"
+      ],
+      "fileInventory": [
+        {
+          "path": "firebase-rules.json",
+          "topLevelArea": "[root]",
+          "extension": ".json",
+          "isKeyFile": false
+        },
+        {
+          "path": "Header.jpeg",
+          "topLevelArea": "[root]",
+          "extension": ".jpeg",
+          "isKeyFile": false
+        },
+        {
+          "path": "index.html",
+          "topLevelArea": "[root]",
+          "extension": ".html",
+          "isKeyFile": false
+        },
+        {
+          "path": "README.md",
+          "topLevelArea": "[root]",
+          "extension": ".md",
+          "isKeyFile": true
+        },
+        {
+          "path": "StudentPermission/firebase_certs.h",
+          "topLevelArea": "StudentPermission",
+          "extension": ".h",
+          "isKeyFile": false
+        },
+        {
+          "path": "StudentPermission/StudentPermission.ino",
+          "topLevelArea": "StudentPermission",
+          "extension": ".ino",
+          "isKeyFile": false
+        },
+        {
+          "path": "workspace.json",
+          "topLevelArea": "[root]",
+          "extension": ".json",
+          "isKeyFile": false
+        },
+        {
+          "path": "workspacememory.md",
+          "topLevelArea": "[root]",
+          "extension": ".md",
+          "isKeyFile": false
+        }
+      ]
+    }
+  },
+  "package": {
+    "available": false,
+    "error": "package.json was not found."
+  },
+  "currentStack": {
+    "lastActivityAt": "2026-12-18T07:26:49.568Z",
+    "trackedChangeCount": 21,
+    "trackedFileSnapshotCount": 2,
+    "changeTypeCounts": {
+      "save": 21,
+      "create": 0,
+      "delete": 0,
+      "rename": 0
+    }
+  },
+  "trackedSnapshots": [
+    {
+      "filePath": "index.html",
+      "updatedAt": 1797578809568,
+      "lineCount": 914,
+      "charCount": 26762,
+      "hash": "b4248d0edbea",
+      "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www..."
+    },
+    {
+      "filePath": "StudentPermission/StudentPermission.ino",
+      "updatedAt": 1797575121597,
+      "lineCount": 242,
+      "charCount": 9162,
+      "hash": "58fa87f29b4c",
+      "preview": "#include <WiFi.h> / #include <WiFiClientSecure.h> / #include <HTTPClient.h> / #include <ArduinoJson.h> / #include <SPI.h> / #include <MFRC522.h> / #include <Wire.h> / #include <Adafruit_GFX.h> / #include <Adafruit_SSD..."
+    }
+  ],
+  "recentChanges": [
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 274: replaced 4 lines with 4 lines.",
+      "recordedAt": "2026-12-18T07:26:49.568Z",
+      "recordedAtEpochMs": 1797578809568,
+      "before": {
+        "kind": "text",
+        "lineCount": 914,
+        "charCount": 26753,
+        "hash": "d441c320b141",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578809566
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 914,
+        "charCount": 26762,
+        "hash": "b4248d0edbea",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578809568
+      },
+      "diff": {
+        "lineStart": 274,
+        "removedLines": 4,
+        "addedLines": 4,
+        "summary": "Line 274: replaced 4 lines with 4 lines.",
+        "beforeFragment": "div> / <h1>GateTrack · Student Permission</h1> / <p>RFID exit and return register</p> / </div",
+        "afterFragment": "!-- <div> / <h1>GateTrack · Student Permission</h1> / <p>RFID exit and return register</p> / </div> --"
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 268: inserted 1 line.",
+      "recordedAt": "2026-12-18T07:26:21.931Z",
+      "recordedAtEpochMs": 1797578781931,
+      "before": {
+        "kind": "text",
+        "lineCount": 914,
+        "charCount": 26752,
+        "hash": "c8b6b9844d83",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578781930
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 914,
+        "charCount": 26753,
+        "hash": "d441c320b141",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578781931
+      },
+      "diff": {
+        "lineStart": 268,
+        "removedLines": 0,
+        "addedLines": 1,
+        "summary": "Line 268: inserted 1 line.",
+        "beforeFragment": "",
+        "afterFragment": "g"
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 268: inserted 1 line.",
+      "recordedAt": "2026-12-18T07:26:20.358Z",
+      "recordedAtEpochMs": 1797578780358,
+      "before": {
+        "kind": "text",
+        "lineCount": 914,
+        "charCount": 26750,
+        "hash": "cf26815d27a8",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578780358
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 914,
+        "charCount": 26752,
+        "hash": "c8b6b9844d83",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578780358
+      },
+      "diff": {
+        "lineStart": 268,
+        "removedLines": 0,
+        "addedLines": 1,
+        "summary": "Line 268: inserted 1 line.",
+        "beforeFragment": "",
+        "afterFragment": "pe"
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 268: replaced 1 line with 1 line.",
+      "recordedAt": "2026-12-18T07:26:18.419Z",
+      "recordedAtEpochMs": 1797578778419,
+      "before": {
+        "kind": "text",
+        "lineCount": 914,
+        "charCount": 26752,
+        "hash": "fac64b73189c",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578778419
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 914,
+        "charCount": 26750,
+        "hash": "cf26815d27a8",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578778419
+      },
+      "diff": {
+        "lineStart": 268,
+        "removedLines": 1,
+        "addedLines": 1,
+        "summary": "Line 268: replaced 1 line with 1 line.",
+        "beforeFragment": "png",
+        "afterFragment": "j"
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 267: inserted 5 lines.",
+      "recordedAt": "2026-12-18T07:26:03.224Z",
+      "recordedAtEpochMs": 1797578763224,
+      "before": {
+        "kind": "text",
+        "lineCount": 910,
+        "charCount": 26648,
+        "hash": "2edc624cfc56",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578763223
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 914,
+        "charCount": 26752,
+        "hash": "fac64b73189c",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578763224
+      },
+      "diff": {
+        "lineStart": 267,
+        "removedLines": 0,
+        "addedLines": 5,
+        "summary": "Line 267: inserted 5 lines.",
+        "beforeFragment": "",
+        "afterFragment": "<img / src=\"./Header.png\" / alt=\"College Header\" / style=\"width: 100%; height: auto; display: block;\" / />"
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 267: replaced 2 lines with 3 lines.",
+      "recordedAt": "2026-12-18T07:26:01.454Z",
+      "recordedAtEpochMs": 1797578761454,
+      "before": {
+        "kind": "text",
+        "lineCount": 909,
+        "charCount": 26649,
+        "hash": "8512293e6c98",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578761454
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 910,
+        "charCount": 26648,
+        "hash": "2edc624cfc56",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578761454
+      },
+      "diff": {
+        "lineStart": 267,
+        "removedLines": 2,
+        "addedLines": 3,
+        "summary": "Line 267: replaced 2 lines with 3 lines.",
+        "beforeFragment": "<header>",
+        "afterFragment": "<header>"
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 268: inserted 2 lines.",
+      "recordedAt": "2026-12-18T07:25:45.412Z",
+      "recordedAtEpochMs": 1797578745412,
+      "before": {
+        "kind": "text",
+        "lineCount": 908,
+        "charCount": 26642,
+        "hash": "6739e29fcbea",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578745411
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 909,
+        "charCount": 26649,
+        "hash": "8512293e6c98",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797578745412
+      },
+      "diff": {
+        "lineStart": 268,
+        "removedLines": 0,
+        "addedLines": 2,
+        "summary": "Line 268: inserted 2 lines.",
+        "beforeFragment": "",
+        "afterFragment": ""
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 440: replaced 9 lines with 9 lines.",
+      "recordedAt": "2026-12-18T06:31:04.009Z",
+      "recordedAtEpochMs": 1797575464009,
+      "before": {
+        "kind": "text",
+        "lineCount": 908,
+        "charCount": 26603,
+        "hash": "2683405b6da5",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797575464008
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 908,
+        "charCount": 26642,
+        "hash": "6739e29fcbea",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797575464009
+      },
+      "diff": {
+        "lineStart": 440,
+        "removedLines": 9,
+        "addedLines": 9,
+        "summary": "Line 440: replaced 9 lines with 9 lines.",
+        "beforeFragment": "apiKey: \"AIzaSyBXrZ9tOzhGezDcSBIarrBCWs_II-YeEnk\", / authDomain: \"student-16c22.firebaseapp.com\", / databaseURL: \"https://student-16c22-default-rtdb.firebaseio.com\", / projectId...",
+        "afterFragment": "apiKey: \"AIzaSyBXrZ9tOzhGezDcSBIarrBCWs_II-YeEnk\", / authDomain: \"student-16c22.firebaseapp.com\", / databaseURL: \"https://student-16c22-default-rtdb.firebaseio.com\", / projectId..."
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 440: replaced 6 lines with 9 lines.",
+      "recordedAt": "2026-12-18T06:31:02.158Z",
+      "recordedAtEpochMs": 1797575462158,
+      "before": {
+        "kind": "text",
+        "lineCount": 905,
+        "charCount": 26471,
+        "hash": "bb7cb60474b6",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797575462158
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 908,
+        "charCount": 26603,
+        "hash": "2683405b6da5",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797575462158
+      },
+      "diff": {
+        "lineStart": 440,
+        "removedLines": 6,
+        "addedLines": 9,
+        "summary": "Line 440: replaced 6 lines with 9 lines.",
+        "beforeFragment": "apiKey: \"AIzaSyBXrZ9tOzhGezDcSBIarrBCWs_II-YeEnk\", / authDomain: \"YOUR_PROJECT.firebaseapp.com\", / databaseURL: \"https://student-16c22-default-rtdb.firebaseio.com\", / projectId:...",
+        "afterFragment": "apiKey: \"AIzaSyBXrZ9tOzhGezDcSBIarrBCWs_II-YeEnk\", / authDomain: \"student-16c22.firebaseapp.com\", / databaseURL: \"https://student-16c22-default-rtdb.firebaseio.com\", / projectId..."
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 442: replaced 1 line with 1 line.",
+      "recordedAt": "2026-12-18T06:26:15.411Z",
+      "recordedAtEpochMs": 1797575175411,
+      "before": {
+        "kind": "text",
+        "lineCount": 905,
+        "charCount": 26470,
+        "hash": "241453cbb736",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797575175410
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 905,
+        "charCount": 26471,
+        "hash": "bb7cb60474b6",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797575175411
+      },
+      "diff": {
+        "lineStart": 442,
+        "removedLines": 1,
+        "addedLines": 1,
+        "summary": "Line 442: replaced 1 line with 1 line.",
+        "beforeFragment": "YOUR_PROJECT",
+        "afterFragment": "student-16c22"
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 440: replaced 1 line with 1 line.",
+      "recordedAt": "2026-12-18T06:26:04.481Z",
+      "recordedAtEpochMs": 1797575164481,
+      "before": {
+        "kind": "text",
+        "lineCount": 905,
+        "charCount": 26456,
+        "hash": "b8830be44714",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797575164481
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 905,
+        "charCount": 26470,
+        "hash": "241453cbb736",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797575164481
+      },
+      "diff": {
+        "lineStart": 440,
+        "removedLines": 1,
+        "addedLines": 1,
+        "summary": "Line 440: replaced 1 line with 1 line.",
+        "beforeFragment": "YOUR_FIREBASE_WEB_API_KEY",
+        "afterFragment": "AIzaSyBXrZ9tOzhGezDcSBIarrBCWs_II-YeEnk"
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 446: replaced 1 line with 1 line.",
+      "recordedAt": "2026-12-18T06:25:51.332Z",
+      "recordedAtEpochMs": 1797575151332,
+      "before": {
+        "kind": "text",
+        "lineCount": 905,
+        "charCount": 26439,
+        "hash": "aa132ef4a752",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797575151332
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 905,
+        "charCount": 26456,
+        "hash": "b8830be44714",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797575151332
+      },
+      "diff": {
+        "lineStart": 446,
+        "removedLines": 1,
+        "addedLines": 1,
+        "summary": "Line 446: replaced 1 line with 1 line.",
+        "beforeFragment": "FACULTY_UID",
+        "afterFragment": "Mk7Aj5wnTpSpjjH8BQ3SgDhgc6Q2"
+      }
+    },
+    {
+      "type": "save",
+      "path": "index.html",
+      "toPath": "",
+      "summary": "Line 1: replaced 182 lines with 904 lines.",
+      "recordedAt": "2026-12-18T06:25:41.246Z",
+      "recordedAtEpochMs": 1797575141246,
+      "before": {
+        "kind": "text",
+        "lineCount": 183,
+        "charCount": 16305,
+        "hash": "2646dbd788f1",
+        "preview": "<!DOCTYPE html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> / <title>GateTrack | Student Permission</title> / <script src=\"https://www.gstati...",
+        "updatedAt": 1797575141245
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 905,
+        "charCount": 26439,
+        "hash": "aa132ef4a752",
+        "preview": "<!doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permission</title> / <script src=\"https://www...",
+        "updatedAt": 1797575141246
+      },
+      "diff": {
+        "lineStart": 1,
+        "removedLines": 182,
+        "addedLines": 904,
+        "summary": "Line 1: replaced 182 lines with 904 lines.",
+        "beforeFragment": "DOCTYPE html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> / <title>GateTrack | Student Permission</ti...",
+        "afterFragment": "doctype html> / <html lang=\"en\"> / <head> / <meta charset=\"utf-8\" /> / <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /> / <title>GateTrack | Student Permiss..."
+      }
+    },
+    {
+      "type": "save",
+      "path": "StudentPermission/StudentPermission.ino",
+      "toPath": "",
+      "summary": "Line 19: removed 1 line.",
+      "recordedAt": "2026-12-18T06:25:21.597Z",
+      "recordedAtEpochMs": 1797575121597,
+      "before": {
+        "kind": "text",
+        "lineCount": 242,
+        "charCount": 9163,
+        "hash": "e68e552093ea",
+        "preview": "#include <WiFi.h> / #include <WiFiClientSecure.h> / #include <HTTPClient.h> / #include <ArduinoJson.h> / #include <SPI.h> / #include <MFRC522.h> / #include <Wire.h> / #include <Adafruit_GFX.h> / #include <Adafruit_SSD...",
+        "updatedAt": 1797575121597
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 242,
+        "charCount": 9162,
+        "hash": "58fa87f29b4c",
+        "preview": "#include <WiFi.h> / #include <WiFiClientSecure.h> / #include <HTTPClient.h> / #include <ArduinoJson.h> / #include <SPI.h> / #include <MFRC522.h> / #include <Wire.h> / #include <Adafruit_GFX.h> / #include <Adafruit_SSD...",
+        "updatedAt": 1797575121597
+      },
+      "diff": {
+        "lineStart": 19,
+        "removedLines": 1,
+        "addedLines": 0,
+        "summary": "Line 19: removed 1 line.",
+        "beforeFragment": "/",
+        "afterFragment": ""
+      }
+    },
+    {
+      "type": "save",
+      "path": "StudentPermission/StudentPermission.ino",
+      "toPath": "",
+      "summary": "Line 21: replaced 1 line with 1 line.",
+      "recordedAt": "2026-12-18T06:24:26.670Z",
+      "recordedAtEpochMs": 1797575066670,
+      "before": {
+        "kind": "text",
+        "lineCount": 242,
+        "charCount": 9174,
+        "hash": "392f381aa3ff",
+        "preview": "#include <WiFi.h> / #include <WiFiClientSecure.h> / #include <HTTPClient.h> / #include <ArduinoJson.h> / #include <SPI.h> / #include <MFRC522.h> / #include <Wire.h> / #include <Adafruit_GFX.h> / #include <Adafruit_SSD...",
+        "updatedAt": 1797575066670
+      },
+      "after": {
+        "kind": "text",
+        "lineCount": 242,
+        "charCount": 9163,
+        "hash": "e68e552093ea",
+        "preview": "#include <WiFi.h> / #include <WiFiClientSecure.h> / #include <HTTPClient.h> / #include <ArduinoJson.h> / #include <SPI.h> / #include <MFRC522.h> / #include <Wire.h> / #include <Adafruit_GFX.h> / #include <Adafruit_SSD...",
+        "updatedAt": 1797575066670
+      },
+      "diff": {
+        "lineStart": 21,
+        "removedLines": 1,
+        "addedLines": 1,
+        "summary": "Line 21: replaced 1 line with 1 line.",
+        "beforeFragment": "YOUR_DEVICE_PASSWORD",
+        "afterFragment": "AKTM@2231"
+      }
+    }
+  ],
+  "hotFiles": [
+    {
+      "filePath": "index.html",
+      "count": 13
+    },
+    {
+      "filePath": "StudentPermission/StudentPermission.ino",
+      "count": 8
+    }
+  ],
+  "git": {
+    "available": false,
+    "branch": "",
+    "headSummary": "",
+    "statusSummary": "",
+    "changedFileCount": 0,
+    "statusLines": [],
+    "error": "fatal: not a git repository (or any of the parent directories): .git"
+  },
+  "github": {
+    "available": false,
+    "summary": "Could not determine the GitHub repository from origin remote: fatal: not a git repository (or any of the parent directories): .git"
+  },
+  "graphify": {
+    "reportAvailable": false,
+    "graphAvailable": false,
+    "reportPath": "",
+    "graphPath": "",
+    "highlights": ""
+  },
+  "projectPlanner": null,
+  "agentNotes": [
+    "For recent repo changes, check recentChanges, trackedSnapshots, hotFiles, and git.",
+    "For architecture questions, combine graphify highlights with the Graphify report.",
+    "For machine-readable repo context, prefer this workspace.json manifest before broad repo scans."
+  ]
+}
