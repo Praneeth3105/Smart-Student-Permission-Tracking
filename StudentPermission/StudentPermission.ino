@@ -13,12 +13,12 @@
 #include "firebase_certs.h"
 
 // EDIT THESE SIX VALUES
-const char* WIFI_SSID = "OnePlus Nord CE 2 Lite 5G";
-const char* WIFI_PASSWORD = "AKTM@2231";
-const String API_KEY = "AIzaSyBXrZ9tOzhGezDcSBIarrBCWs_II-YeEnk";
-const String DB_URL = "https://student-16c22-default-rtdb.firebaseio.com"; // no trailing /
-const String DEVICE_EMAIL = "muvvalapraneeth@gmail.com";
-const String DEVICE_PASSWORD = "AKTM@2231";
+const char* WIFI_SSID = "";
+const char* WIFI_PASSWORD = "";
+const String API_KEY = "";
+const String DB_URL = ""; 
+const String DEVICE_EMAIL = "";
+const String DEVICE_PASSWORD = "";
 
 #define SS_PIN 5
 #define RST_PIN 27
